@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .font-mono { font-family: 'IBM Plex Mono', monospace; }
+
+  /* Animated dashed edge for flagged connections */
+  .edge-flagged {
+    stroke-dasharray: 6 3;
+    animation: dashMove 0.8s linear infinite;
+  }
+
+  @keyframes dashMove {
+    to { stroke-dashoffset: -18; }
+  }
+
+  /* Node pulse ring for high-risk nodes */
+  @keyframes nodeRing {
+    0%   { r: 0; opacity: 0.8; }
+    100% { r: 20; opacity: 0; }
+  }
+
+  .pulse-ring {
+    animation: nodeRing 1.4s ease-out infinite;
+  }
+
+  /* Transaction row entry */
+  @keyframes txSlideIn {
+    from { opacity: 0; transform: translateX(-10px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+  .tx-enter { animation: txSlideIn 0.28s ease-out; }
+
+  /* Scanline overlay on graph */
+  .scanline::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.03) 2px,
+      rgba(0, 0, 0, 0.03) 4px
+    );
+    pointer-events: none;
+    border-radius: inherit;
+  }
+}
